@@ -1,0 +1,38 @@
+config settings:
+https://docs.datajoint.io/python/setup/01-Install-and-Connect.html#other-configuration-settings
+
+[optional] create Python 3 environment (use conda)
+install datajoint: `pip3 install datajoint`
+install requirements: 
+>	conda install scipy h5py pandas seaborn matplotlib pillow tqdm xlrd numpy
+
+For ERD drawing support (on Windows): see https://docs.datajoint.io/python/setup/02-DataJoint-Python-Windows-Install-Guide.html
+Install Graphviz for Windows and ensure it is in PATH (64 bit builds currently tested; https://ci.appveyor.com/project/ellson/graphviz-pl238)
+Then `pip install pydotplus`
+
+
+open python console (e.g.g, ipython) and import datajoint
+> import datajoint as dj
+
+if `dj_local_conf.json` file already exists, then command `dj.config` will return configuration, such as 
+>	{   'connection.charset': '',
+    'connection.init_function': None,
+    'custom': {   'data_root_dir': 'D:/Vincent/',
+                  'database.prefix': 'cosmo_',
+                  'rig': 'vincent_ephys_335',
+                  'session_loader_class': 'VincentLoader',
+                  'username': 'vincent'},
+    'database.host': '10.122.170.76',
+    'database.password': 'pwd',
+    'database.port': 3306,
+    'database.reconnect': True,
+    'database.use_tls': None,
+    'database.user': 'user',
+    'display.limit': 7,
+    'display.show_tuple_count': True,
+    'display.width': 14,
+    'enable_python_native_blobs': True,
+    'fetch_format': 'array',
+    'loglevel': 'INFO',
+    'safemode': True,
+    'stores': {}}
