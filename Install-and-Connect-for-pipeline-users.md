@@ -6,7 +6,7 @@ https://docs.datajoint.io/python/setup/01-Install-and-Connect.html#other-configu
 install datajoint: `pip3 install datajoint`
 
 install requirements: 
->	conda install scipy h5py pandas seaborn matplotlib pillow tqdm xlrd numpy
+>	conda install scipy h5py pandas seaborn matplotlib pillow tqdm xlrd numpy jupyter
 
 For ERD drawing support (on Windows): see https://docs.datajoint.io/python/setup/02-DataJoint-Python-Windows-Install-Guide.html
 Install Graphviz for Windows and ensure it is in PATH (64 bit builds currently tested; https://ci.appveyor.com/project/ellson/graphviz-pl238)
