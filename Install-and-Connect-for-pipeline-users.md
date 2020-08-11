@@ -1,5 +1,4 @@
-config settings:
-https://docs.datajoint.io/python/setup/01-Install-and-Connect.html#other-configuration-settings
+# Installation
 
 [optional] create Python 3 environment (use conda)
 
@@ -13,13 +12,15 @@ Install Graphviz for Windows and ensure it is in PATH (64 bit builds currently t
 
 Then `pip install pydotplus`
 
+Clone the repository: https://github.com/wanglab-neuro/orofacial_pipeline
+
+# Settings
+Ask the database admin to create a new user for you. 
+Create a dj_local_conf.json file at the pipeline's root directory (see the example file provided)
+Config settings:https://docs.datajoint.io/python/setup/01-Install-and-Connect.html#other-configuration-settings
 
 open python console (e.g.g, ipython) and import datajoint
 > import datajoint as dj
-
-Clone the repository: https://github.com/wanglab-neuro/orofacial_pipeline
-Create a dj_local_conf.json file at the root directory (see the example file provided)
-
 when `dj_local_conf.json` file exists, the command `dj.config` will return configuration, such as 
 >	{   'connection.charset': '',
     'connection.init_function': None,
