@@ -17,7 +17,10 @@ Then `pip install pydotplus`
 open python console (e.g.g, ipython) and import datajoint
 > import datajoint as dj
 
-if `dj_local_conf.json` file already exists, then command `dj.config` will return configuration, such as 
+Clone the repository: https://github.com/wanglab-neuro/orofacial_pipeline
+Create a dj_local_conf.json file at the root directory (see the example file provided)
+
+when `dj_local_conf.json` file exists, the command `dj.config` will return configuration, such as 
 >	{   'connection.charset': '',
     'connection.init_function': None,
     'custom': {   'data_root_dir': 'D:/Vincent/',
