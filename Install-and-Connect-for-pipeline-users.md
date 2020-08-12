@@ -21,7 +21,7 @@ Install Graphviz for Windows and ensure it is in PATH (64 bit builds currently t
 
 * Change the config settings in the json file, manually, or [using dj.config](https://docs.datajoint.io/python/setup/01-Install-and-Connect.html#other-configuration-settings).
 
-* Open python console (e.g.g, ipython) and import datajoint
+* Open python console (e.g., ipython) and import datajoint
   `import datajoint as dj`
 
 when `dj_local_conf.json` file exists, the command `dj.config` will return configuration, such as 
