@@ -1,47 +1,49 @@
-# Installation
+### Installation
 
-[optional] create Python 3 environment (use conda)
+* [optional bus recommended] create Python 3 environment (use conda)
 
-install datajoint: `pip3 install datajoint`
+* install datajoint: `pip3 install datajoint`
 
-install requirements: 
+* install requirements: 
 >	conda install scipy h5py pandas seaborn matplotlib pillow tqdm xlrd numpy jupyter
 
-For ERD drawing support (on Windows): see https://docs.datajoint.io/python/setup/02-DataJoint-Python-Windows-Install-Guide.html
+* For ERD drawing support (on Windows): see https://docs.datajoint.io/python/setup/02-DataJoint-Python-Windows-Install-Guide.html
 Install Graphviz for Windows and ensure it is in PATH (64 bit builds currently tested; https://ci.appveyor.com/project/ellson/graphviz-pl238)
 
-Then `pip install pydotplus`
+  Then `pip install pydotplus`
 
-Clone the repository: https://github.com/wanglab-neuro/orofacial_pipeline
+* Clone the repository: https://github.com/wanglab-neuro/orofacial_pipeline
 
-# Settings
-Ask the database admin to create a new user for you. 
+### Settings
+* Ask the database admin to create a new user for you. 
 
-Create a dj_local_conf.json file at the pipeline's root directory (see the example file provided)
+* Create a dj_local_conf.json file at the pipeline's root directory (see the example file provided)
 
-Config settings:https://docs.datajoint.io/python/setup/01-Install-and-Connect.html#other-configuration-settings
+* Change the config settings in the json file, manually, or [using dj.config](https://docs.datajoint.io/python/setup/01-Install-and-Connect.html#other-configuration-settings).
 
-open python console (e.g.g, ipython) and import datajoint
-> import datajoint as dj
+* Open python console (e.g.g, ipython) and import datajoint
+  `import datajoint as dj`
+
 when `dj_local_conf.json` file exists, the command `dj.config` will return configuration, such as 
-> {   'connection.charset': '',
->     'connection.init_function': None,
->     'custom': {   'data_root_dir': 'D:/Vincent/',
->                   'database.prefix': 'cosmo_',
->                   'rig': 'vincent_ephys_335',
->                   'session_loader_class': 'VincentLoader',
->                   'username': 'vincent'},
->     'database.host': '10.122.170.76',
->     'database.password': 'pwd',
->     'database.port': 3306,
->     'database.reconnect': True,
->     'database.use_tls': None,
->     'database.user': 'user',
->     'display.limit': 7,
->     'display.show_tuple_count': True,
->     'display.width': 14,
->     'enable_python_native_blobs': True,
->     'fetch_format': 'array',
->     'loglevel': 'INFO',
->     'safemode': True,
->     'stores': {}}
+
+```   {   'connection.charset': '',
+       'connection.init_function': None,
+       'custom': {   'data_root_dir': 'D:/Vincent/',
+                     'database.prefix': 'cosmo_',
+                     'rig': 'vincent_ephys_335',
+                     'session_loader_class': 'VincentLoader',
+                     'username': 'vincent'},
+       'database.host': '10.122.170.76',  
+       'database.password': 'pwd',
+       'database.port': 3306,
+       'database.reconnect': True,
+       'database.use_tls': None,
+       'database.user': 'user',
+       'display.limit': 7,
+       'display.show_tuple_count': True,
+       'display.width': 14,
+       'enable_python_native_blobs': True,
+       'fetch_format': 'array',
+       'loglevel': 'INFO',
+       'safemode': True,
+       'stores': {}}
