@@ -6,12 +6,7 @@
    * Install [Anaconda](https://www.anaconda.com/products/individual)  
    * [Create environment]( https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html), from the command line (`conda create -n myenv python=3`) or in Anaconda Navigator. 
 
-* install **datajoint**: `pip3 install datajoint`
-
-*  install requirements: 
-   >	conda install scipy h5py pandas seaborn matplotlib pillow tqdm xlrd numpy jupyter
-
-* For ERD drawing support (on Windows): see [documentation](https://docs.datajoint.io/python/setup/02-DataJoint-Python-Windows-Install-Guide.html).
+* For [ERD drawing](https://docs.datajoint.io/python/definition/11-ERD.html) support (on Windows): see [documentation](https://docs.datajoint.io/python/setup/02-DataJoint-Python-Windows-Install-Guide.html).
 Install [Graphviz for Windows](https://ci.appveyor.com/project/ellson/graphviz-pl238) and ensure it is in PATH ([64 bit builds tested](https://ci.appveyor.com/api/buildjobs/hlkclpfhf6gnakjq/artifacts/build%2FGraphviz-install.exe)); 
 
   Then install **pydotplus** : `pip install pydotplus`
@@ -20,6 +15,10 @@ Install [Graphviz for Windows](https://ci.appveyor.com/project/ellson/graphviz-p
   For standard users: `pip install .` .   
   For developers: `pip install -e .`.  
   To upgrade: update the repository then run `pip install . --upgrade`  
+
+[Note that installing the pipeline will install datajoint and all its dependencies. This can also be done manually:  
+   * install **datajoint**: `pip3 install datajoint`  
+   * install requirements: `conda install scipy h5py pandas seaborn matplotlib pillow tqdm xlrd numpy jupyter`  ]
 
 ### Settings
 * Ask the database admin to create a new [user account](https://github.com/wanglab-neuro/orofacial_pipeline/wiki/%5Badmin%5D-Install-the-pipeline-on-a-local-database) for you. 
