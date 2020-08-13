@@ -37,7 +37,7 @@ Install [Graphviz for Windows](https://ci.appveyor.com/project/ellson/graphviz-p
                      'rig': 'vincent_ephys_335',
                      'session_loader_class': 'VincentLoader',
                      'username': 'vincent'},
-       'database.host': '10.122.170.76',  
+       'database.host': '10.122.999.999',  
        'database.password': 'pwd',
        'database.port': 3306,
        'database.reconnect': True,
