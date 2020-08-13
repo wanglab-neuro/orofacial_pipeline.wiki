@@ -2,7 +2,9 @@
 
 * Clone the repository: https://github.com/wanglab-neuro/orofacial_pipeline
 
-* [optional but recommended] create **Python 3** environment (use conda)
+* [optional but recommended] create **Python 3** environment  
+   * Install [Anaconda](https://www.anaconda.com/products/individual)  
+   * [Create environment]( https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html), from the command line (`conda create -n myenv python=3`) or in Anaconda Navigator. 
 
 * install **datajoint**: `pip3 install datajoint`
 
@@ -10,7 +12,7 @@
    >	conda install scipy h5py pandas seaborn matplotlib pillow tqdm xlrd numpy jupyter
 
 * For ERD drawing support (on Windows): see [documentation](https://docs.datajoint.io/python/setup/02-DataJoint-Python-Windows-Install-Guide.html).
-Install [Graphviz for Windows](https://ci.appveyor.com/project/ellson/graphviz-pl238) and ensure it is in PATH (64 bit builds tested); 
+Install [Graphviz for Windows](https://ci.appveyor.com/project/ellson/graphviz-pl238) and ensure it is in PATH ([64 bit builds tested](https://ci.appveyor.com/api/buildjobs/hlkclpfhf6gnakjq/artifacts/build%2FGraphviz-install.exe)); 
 
   Then install **pydotplus** : `pip install pydotplus`
 
@@ -20,7 +22,7 @@ Install [Graphviz for Windows](https://ci.appveyor.com/project/ellson/graphviz-p
   To upgrade: update the repository then run `pip install . --upgrade`  
 
 ### Settings
-* Ask the database admin to create a new user for you. 
+* Ask the database admin to create a new [user account](https://github.com/wanglab-neuro/orofacial_pipeline/wiki/%5Badmin%5D-Install-the-pipeline-on-a-local-database) for you. 
 
 * Create a **dj_local_conf.json** file at the pipeline's root directory (see the example file provided)
 
