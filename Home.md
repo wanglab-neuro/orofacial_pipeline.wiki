@@ -1,7 +1,7 @@
 #### How to use the pipeline
 
 ##### Users 
-   [Installation and connection](https://github.com/wanglab-neuro/orofacial_pipeline/wiki/%5Busers%5D-Install-and-Connect)
+   [Installation and connection](https://github.com/wanglab-neuro/orofacial_pipeline/wiki/%5Busers%5D-Install-and-Connect)  
    [Configuration](https://github.com/wanglab-neuro/orofacial_pipeline/wiki/Configuration)
 
 ##### Admins
