@@ -1,18 +1,23 @@
 ### Installation
 
+* Clone the repository: https://github.com/wanglab-neuro/orofacial_pipeline
+
 * [optional but recommended] create **Python 3** environment (use conda)
 
 * install **datajoint**: `pip3 install datajoint`
 
-* install requirements: 
->	conda install scipy h5py pandas seaborn matplotlib pillow tqdm xlrd numpy jupyter
+*  install requirements: 
+   >	conda install scipy h5py pandas seaborn matplotlib pillow tqdm xlrd numpy jupyter
 
 * For ERD drawing support (on Windows): see [documentation](https://docs.datajoint.io/python/setup/02-DataJoint-Python-Windows-Install-Guide.html).
 Install [Graphviz for Windows](https://ci.appveyor.com/project/ellson/graphviz-pl238) and ensure it is in PATH (64 bit builds tested); 
 
-  Then install **pydotplus** in the environment `pip install pydotplus`
+  Then install **pydotplus** : `pip install pydotplus`
 
-* Clone the repository: https://github.com/wanglab-neuro/orofacial_pipeline
+* Navigate to the pipeline repository and install it:  
+  For standard users: `pip install .` .   
+  For developers: `pip install -e .`.  
+  To upgrade: update the repository then run `pip install . --upgrade`  
 
 ### Settings
 * Ask the database admin to create a new user for you. 
@@ -21,10 +26,9 @@ Install [Graphviz for Windows](https://ci.appveyor.com/project/ellson/graphviz-p
 
 * Change the config settings in the json file, manually, or [using dj.config](https://docs.datajoint.io/python/setup/01-Install-and-Connect.html#other-configuration-settings).
 
-* Open python console (e.g., ipython) and import datajoint
-  `import datajoint as dj`
+* Open python console (e.g., ipython) and import datajoint with `import datajoint as dj`
 
-when `dj_local_conf.json` file exists, the command `dj.config` will return configuration, such as 
+   when `dj_local_conf.json` file exists, the command `dj.config` will return configuration, such as 
 
 ```   {   'connection.charset': '',
        'connection.init_function': None,
