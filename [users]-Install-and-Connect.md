@@ -12,9 +12,9 @@ Install [Graphviz for Windows](https://ci.appveyor.com/project/ellson/graphviz-p
   Then install **pydotplus** : `pip install pydotplus`
 
 * Navigate to the pipeline repository and install it:  
-  For standard users: `pip install .`
-  For developers: `pip install -e .`
-  To upgrade: update the repository then run `pip install . --upgrade`  
+  For standard users: `pip install .`   
+  For developers: `pip install -e .`   
+  To upgrade: update the repository then run `pip install . --upgrade`    
 
 [Note that installing the pipeline will install datajoint and all its dependencies. This can also be done manually:  
    * install **datajoint**: `pip3 install datajoint`  
