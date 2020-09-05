@@ -19,16 +19,16 @@ From a Python console, run `from pipeline import experiment`. That should create
 #### Create [user accounts](https://docs.datajoint.io/python/admin/3-accounts.html)
 For local database access, use `mysql -h localhost -u root -p` with the password defined during installation.  
 For remote database access, use  `mysql -h <server IP address> -P 3306 -u root -p`, or connect through [MySQL Workbench](https://dev.mysql.com/downloads/workbench/).  
-Once in MySQL console:  
-`CREATE USER 'newuser'@'%' IDENTIFIED BY 'userpassword';  `
-Grant all privileges to the new user to the pipeline schema:  
-`GRANT ALL PRIVILEGES ON `pipelineprefix\_%`.* TO 'newuser'@'%';`
-Grant more limited privileges to other tables:
-`GRANT SELECT, INSERT ON `common\_%`.* TO 'newuser'@'%';` 
-See grants for user:
-`SHOW GRANTS FOR 'newuser'@'%';`
-See user list:
-`SELECT user, host from mysql.user;`
+Once in MySQL console, create the user:  
+`CREATE USER 'newuser'@'%' IDENTIFIED BY 'userpassword';  `   
+Grant all privileges to the new user to the pipeline schema:   
+`GRANT ALL PRIVILEGES ON `pipelineprefix\_%`.* TO 'newuser'@'%';`   
+Grant more limited privileges to other tables:   
+`GRANT SELECT, INSERT ON `common\_%`.* TO 'newuser'@'%';`    
+See grants for user:   
+`SHOW GRANTS FOR 'newuser'@'%';`   
+See user list:   
+`SELECT user, host from mysql.user;`   
 
 Now the new user can install the pipeline, modify `dj_local_conf.json` and connect to the database with the new credentials. 
 
