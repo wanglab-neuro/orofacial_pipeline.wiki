@@ -2,7 +2,7 @@
 
 To populate the database with your data, you will use ingestion scripts (these are located in the Ingest folder) and a loader. Only the loader needs to be customized. If your data structure and file formats are compatible with another user's loader, then you're good to go! Otherwise, you'll need to write your loader (see below) 
 
-#### Ingestion scripts
+### Ingestion scripts
 
 There are four ingestion scripts, each performing a specific task: 
 *session_ingest* will identify the files associated with each recording sessions. A session corresponds to a set of files recorded simultaneously, such as an ephys recording and a video file. The data typically require some preprocessing before ingestion (e.g., spike sorting, whisker tracking). 
@@ -134,8 +134,8 @@ loads processed ephys data
         + ephys_files   
         
 
+### Loader
 
-#### Loader
 How to write your loader? 
 The loader is organized in a series of loading functions: load_sessions, load_behavior, load_tracking and load_ephys. 
 An example loader, _loader_template.py_ can be found in pipeline\ingest\loaders
