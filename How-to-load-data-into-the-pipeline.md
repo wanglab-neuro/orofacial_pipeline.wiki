@@ -5,7 +5,7 @@ To populate the database with your data, you will call ingestion scripts (these 
 From a terminal, activate your pipeline's environment, go to the pipeline directory and run:    
 `python scripts/cosmoshell.py ingest-all <subject_id>`   
   
-In a python terminal or a jupyter notebook started in that environment:    
+Alternatively, in a python terminal or a jupyter notebook started in that environment:    
       
       from pipeline import shell   
       shell.ingest_all('<subject_id>')   
