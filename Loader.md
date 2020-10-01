@@ -29,11 +29,11 @@ finds the recording sessions for a subject, within the root data directory and l
 * **behavior_ingest**   
 loads data related to trial structure, TTLs and any data not originating from ephys or video tracking   
     Input:    
-        ```
+        
         + session_dir   
         + subject_name    
         + session_basename  
-        ```
+        
     Output: any information going into **experiment.py** schemas, besides Session, such as    
 >         + Task   
 >         + Photostim     
@@ -43,7 +43,7 @@ loads data related to trial structure, TTLs and any data not originating from ep
 >         + PhotostimEvent   
 >         + Project   
    
-        ```
+        
         -- e.g.:    
         + task   
         + photostims    
@@ -51,17 +51,17 @@ loads data related to trial structure, TTLs and any data not originating from ep
         + photostim_trials   
         + photostim_events   
         + project   
-        ```
+        
    
 
 * **tracking_ingest**   
 loads data output from video tracking   
     Input:   
-        ```
+        
         + session_dir   
         + subject_name    
         + session_basename   
-        ```
+        
     Output: any information going into **tracking.py** schemas, such as   
 >         + PositionTracking   
 >         + ObjectTracking   
@@ -69,15 +69,15 @@ loads data output from video tracking
 >         + WhiskerTracking   
 
         *first, specify the tracking device*  
-        ```
+        
         + tracking_device   
-        ```
+        
         *then, the tracking data timestamps, to insert in the Tracking table*
-        ```
+        
         + tracking_timestamps  
-        ```
+        
         *finally, for example, variables to return for WhiskerTracking*   
-        ```
+        
         + whisker_idx   
         + angle    
         + curvature   
@@ -88,16 +88,16 @@ loads data output from video tracking
         + tip_x       
         + tip_y   
         + tracking_files   
-        ```
+        
 
 * **ephys_ingest**   
 loads processed ephys data   
     Input:   
-        ```
+        
         + session_dir   
         + subject_name    
         + session_basename   
-        ```
+        
     Output: any information going into **ephys.py** schemas, such as   
 >         + ProbeInsertion   
 >         + lab.Probe   
@@ -108,7 +108,7 @@ loads processed ephys data
 >         + Unit and Unit.Waveform   
 >         + PhotoTaggedUnit (if applicable)   
    
-        ```
+        
         -- e.g.:    
         + probe_comment   
         + adapter     
@@ -133,7 +133,7 @@ loads processed ephys data
         + unit_snr   
         + waveform   
         + ephys_files   
-        ```
+        
 
 
 #### Loader
