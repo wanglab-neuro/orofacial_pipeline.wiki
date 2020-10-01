@@ -81,13 +81,13 @@ loads data output from video tracking
 >         + ObjectPoint   
 >         + WhiskerTracking   
 
-      *first, specify the tracking device*  
-      `+ tracking_device  `    
+   *first, specify the tracking device*  
+   `+ tracking_device  `    
     
-      *then, the tracking data timestamps, to insert in the Tracking table*
-      ` + tracking_timestamps  `   
+   *then, the tracking data timestamps, to insert in the Tracking table*
+   ` + tracking_timestamps  `   
         
-      *finally, for example, variables to return for WhiskerTracking*   
+   *finally, for example, variables to return for WhiskerTracking*   
         
         + whisker_idx   
         + angle    
