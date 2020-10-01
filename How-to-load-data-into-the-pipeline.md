@@ -16,11 +16,11 @@ If you need to write your loader, see [below](https://github.com/wanglab-neuro/o
 
 ### Ingestion scripts
 
-There are four ingestion scripts, each performing a specific task: 
-   *session_ingest* will identify the files associated with each recording sessions. A session corresponds to a set of files recorded simultaneously, such as an ephys recording and a video file. The data typically require some preprocessing before ingestion (e.g., spike sorting, whisker tracking). 
-   *behavior_ingest* will load data related to the trial structure, task conditions, behavior performance, TTLs and so on.  
-   *tracking_ingest* will load data extracted from video recording (e.g. whisker tracking), actuators (e.g., panel position) or other analog measurments (e.g., air flow sensor). 
-   *ephys_ingest* will load data derived from electrophysiological recordings. 
+There are four ingestion scripts, each performing a specific task:   
+   *session_ingest* will identify the files associated with each recording sessions. A session corresponds to a set of files recorded simultaneously, such as an ephys recording and a video file. The data typically require some preprocessing before ingestion (e.g., spike sorting, whisker tracking).   
+   *behavior_ingest* will load data related to the trial structure, task conditions, behavior performance, TTLs and so on.   
+   *tracking_ingest* will load data extracted from video recording (e.g. whisker tracking), actuators (e.g., panel position) or other analog measurments (e.g., air flow sensor).   
+   *ephys_ingest* will load data derived from electrophysiological recordings.   
 
 These ingestion scripts do not care about file formats and how those are organized. They delegate that task to the loader. Each of them call the loader and expect to receive specific information from it:   
    
