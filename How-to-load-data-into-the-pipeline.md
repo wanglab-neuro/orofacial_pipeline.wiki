@@ -81,13 +81,13 @@ loads data output from video tracking
 >         + ObjectPoint   
 >         + WhiskerTracking   
 
-   *first, specify the tracking device*  
+   *first, specify the tracking device (see example of tracking devices in tracking.py > TrackingDevice*  
    `+ tracking_device  `    
     
-   *then, the tracking data timestamps, to insert in the Tracking table*
+   *then, return the tracking data timestamps, to insert in the Tracking table*   
    ` + tracking_timestamps  `   
         
-   *finally, for example, variables to return for WhiskerTracking*   
+   *finally, return tracking variables. For example, for WhiskerTracking:*   
         
         + whisker_idx   
         + angle    
