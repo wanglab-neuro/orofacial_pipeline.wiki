@@ -10,7 +10,7 @@ In a python terminal or a jupyter notebook started in that environment:
       from pipeline import shell   
       shell.ingest_all('<subject_id>')   
 
-(replace <subject_id> by your subject identification name.   
+(replace <subject_id> by your subject identification name).   
 
 If you need to write your loader, see [below](https://github.com/wanglab-neuro/orofacial_pipeline/wiki/How-to-load-data-into-the-pipeline#loader)    
 
