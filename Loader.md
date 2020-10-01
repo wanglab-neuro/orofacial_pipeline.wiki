@@ -10,114 +10,115 @@ There are four ingestion scripts, each performing a specific task:
 *tracking_ingest* will load data extracted from video recording (e.g. whisker tracking), actuators (e.g., panel position) or other analog measurments (e.g., air flow sensor). 
 *ephys_ingest* will load data derived from electrophysiological recordings. 
 
-These ingestion scripts do not care about file formats and how those are organized. They delegate that task to the loader. Each of them call the loader and expect to receive specific information from it:
-
-**session_ingest**
+These ingestion scripts do not care about file formats and how those are organized. They delegate that task to the loader. Each of them call the loader and expect to receive specific information from it:   
+   
+**session_ingest**   
 finds the recording sessions for a subject, within the root data directory and locates the session files  
     Input: 
-        + subject_name: subject name (i.e. "subject_id" in lab.Subject)
-    Output: A list of dictionary, each represents one session to be ingested, with the following keys:
-        + subject_id: (str) subject id
-        + session_date: (date) session's date 
-        + session_time: (time) session's time 
-        + session_basename: (str) the id to reference all session files 
-        + username: experimenter's username associated with this session (i.e. "username" in lab.Person)
-        + rig: the rig the session performed on (i.e. "rig" in lab.Rig)
-        + (optional) sessions_notes: (str) any notes associated with the session. May be filed later, e.g., through a notebook.  
-        + session_files: list of associated files (relative path with respect to the root data directory)
+        + subject_name: subject name (i.e. "subject_id" in lab.Subject)   
+    Output: A list of dictionary, each represents one session to be ingested, with the following keys:   
+        + subject_id: (str) subject id   
+        + session_date: (date) session's date    
+        + session_time: (time) session's time    
+        + session_basename: (str) the id to reference all session files    
+        + username: experimenter's username associated with this session (i.e. "username" in lab.Person)   
+        + rig: the rig the session performed on (i.e. "rig" in lab.Rig)   
+        + (optional) sessions_notes: (str) any notes associated with the session. May be filed later, e.g., through a notebook.     
+        + session_files: list of associated files (relative path with respect to the root data directory)   
 
-**behavior_ingest**
-loads data related to trial structure, TTLs and any data not originating from ephys or video tracking
-    Input: 
-        + session_dir
-        + subject_name 
-        + session_basename
-    Output: any information going into **experiment.py** schemas, besides Session, such as 
-        + Task
-        + Photostim  
-        + PhotostimLocation 
-        + SessionTrial
-        + PhotostimTrial
-        + PhotostimEvent
-        + Project
+**behavior_ingest**   
+loads data related to trial structure, TTLs and any data not originating from ephys or video tracking   
+    Input:    
+        + session_dir   
+        + subject_name    
+        + session_basename   
+    Output: any information going into **experiment.py** schemas, besides Session, such as    
+        + Task   
+        + Photostim     
+        + PhotostimLocation    
+        + SessionTrial   
+        + PhotostimTrial   
+        + PhotostimEvent   
+        + Project   
+   
+        -- e.g.:    
+        + task   
+        + photostims    
+        + session_trials   
+        + photostim_trials   
+        + photostim_events   
+        + project   
+   
 
-        -- e.g.: 
-        + task
-        + photostims 
-        + session_trials
-        + photostim_trials
-        + photostim_events
-        + project
+**tracking_ingest**   
+loads data output from video tracking   
+    Input:   
+        + session_dir   
+        + subject_name    
+        + session_basename   
+    Output: any information going into **tracking.py** schemas, such as   
+        + PositionTracking   
+        + ObjectTracking   
+        + ObjectPoint   
+        + WhiskerTracking   
 
+        ```*first, specify the tracking device*   
+        + tracking_device   
+        *then, the tracking data timestamps, to insert in the Tracking table*   
+        + tracking_timestamps   
+        *finally, for example, variables to return for WhiskerTracking*   
+        + whisker_idx   
+        + angle    
+        + curvature   
+        + face_x     
+        + face_y      
+        + follicle_x   
+        + follicle_y    
+        + tip_x       
+        + tip_y   
+        + tracking_files   
+```
 
-**tracking_ingest**
-loads data output from video tracking
-    Input:
-        + session_dir
-        + subject_name 
-        + session_basename
-    Output: any information going into **tracking.py** schemas, such as
-        + PositionTracking
-        + ObjectTracking
-        + ObjectPoint
-        + WhiskerTracking
-
-        ```*first, specify the tracking device*
-        + tracking_device
-        *then, the tracking data timestamps, to insert in the Tracking table*
-        + tracking_timestamps
-        *finally, for example, variables to return for WhiskerTracking*
-        + whisker_idx
-        + angle 
-        + curvature:
-        + face_x  
-        + face_y   
-        + follicle_x
-        + follicle_y 
-        + tip_x    
-        + tip_y
-        + tracking_files```
-
-**ephys_ingest**
-loads processed ephys data
-    Input:
-        + session_dir
-        + subject_name 
-        + session_basename
-    Output: any information going into **ephys.py** schemas, such as
-        + ProbeInsertion
-        + lab.Probe
-        + lab.ElectrodeConfig
-        + ProbeInsertion.RecordingSystemSetup
-        + LFP and LFP.Channel (if applicable)
-        + Clustering
-        + Unit and Unit.Waveform
-        + PhotoTaggedUnit (if applicable)
-
-        -- e.g.: 
-        + probe_comment
-        + adapter  
-        + sampling_rate
-        + electrodes
-        + recording_timerecording_time
-        + headstage  
-        + clustering_method
-        + clustering_time
-        + quality_control  
-        + manual_curation  
-        + clustering_note   
-        + unit
-        + unit_quality
-        + unit_electrode
-        + unit_posx
-        + unit_posy
-        + spike_times
-        + spike_sites
-        + spike_depths
-        + unit_amp
-        + unit_snr
-        + waveform
-        + ephys_files
+**ephys_ingest**   
+loads processed ephys data   
+    Input:   
+        + session_dir   
+        + subject_name    
+        + session_basename   
+    Output: any information going into **ephys.py** schemas, such as   
+        + ProbeInsertion   
+        + lab.Probe   
+        + lab.ElectrodeConfig   
+        + ProbeInsertion.RecordingSystemSetup   
+        + LFP and LFP.Channel (if applicable)   
+        + Clustering   
+        + Unit and Unit.Waveform   
+        + PhotoTaggedUnit (if applicable)   
+   
+        -- e.g.:    
+        + probe_comment   
+        + adapter     
+        + sampling_rate   
+        + electrodes   
+        + recording_timerecording_time   
+        + headstage     
+        + clustering_method   
+        + clustering_time   
+        + quality_control     
+        + manual_curation     
+        + clustering_note      
+        + unit   
+        + unit_quality   
+        + unit_electrode   
+        + unit_posx   
+        + unit_posy   
+        + spike_times   
+        + spike_sites   
+        + spike_depths   
+        + unit_amp   
+        + unit_snr   
+        + waveform   
+        + ephys_files   
 
 
 
@@ -128,7 +129,7 @@ An example loader, _loader_template.py_ can be found in pipeline\ingest\loaders
 
 Here's a run through, section by section 
 
-.1 the packages to import at the top:
+1. the packages to import at the top:
 ```
 import os
 import pathlib
@@ -145,7 +146,7 @@ from .jrclust import JRCLUST
 
 Here the spikes sorting curation is done with JRClust. The jrclust script is located in the loader directory. 
 
-.2 the loader class initialization
+2. the loader class initialization
 ```
 class TemplateLoader:
 
@@ -159,7 +160,7 @@ class TemplateLoader:
         self.loader_name = self.__class__.__name__
 ```
 
-.3 The session loading 
+3. The session loading 
 ```
     def load_sessions(self, subject_name):
         subj_dir = self.root_data_dir / subject_name
@@ -192,7 +193,7 @@ class TemplateLoader:
                    'rig': self.config['custom']['rig']}
 ```
 
-.4 The behavior loading (trial structure, behavior conditions and outcomes, TTLs)
+4. The behavior loading (trial structure, behavior conditions and outcomes, TTLs)
 ```
     def load_behavior(self, session_dir, subject_name, session_basename):
         # return data entries for tables
@@ -277,7 +278,7 @@ class TemplateLoader:
                  'project': project}]
 ```
 
-.5 The tracking data loading (video based behavior tracking and analog behavior measurements)
+5. The tracking data loading (video based behavior tracking and analog behavior measurements)
 ```
     def load_tracking(self, session_dir, subject_name, session_datetime):
         # TODO: decide where wheel position data from rotary encoder goes.
@@ -326,7 +327,7 @@ class TemplateLoader:
 
 ```
 
-.6 The ephys data loading
+6. The ephys data loading
 ```
    def load_ephys(self, session_dir, subject_name, session_basename):
         spikesorting_dir = session_dir / 'SpikeSorting' / f'{session_basename}'
