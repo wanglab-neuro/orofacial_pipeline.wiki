@@ -147,11 +147,12 @@ loads processed ephys data
            
 ### Loader
 
-How to write your loader? 
-The loader is organized in a series of loading functions: load_sessions, load_behavior, load_tracking and load_ephys. 
+How to write your loader?    
+The loader is organized in a series of loading functions:   
+**load_sessions**, **load_behavior**, **load_tracking** and **load_ephys**.   
 An example loader, _loader_template.py_ can be found in pipeline\ingest\loaders
 
-Here's a run through, section by section 
+Here's a run-through, section by section 
 
 1. *the packages to import at the top:*
 ```
