@@ -1,6 +1,16 @@
 ## How to load data into the pipeline
 
-To populate the database with your data, you will use ingestion scripts (these are located in the Ingest folder) and a loader. Only the loader needs to be customized. If your data structure and file formats are compatible with another user's loader, then you're good to go! Otherwise, you'll need to write your loader (see below) 
+To populate the database with your data, you will call ingestion scripts (these are located in the Ingest folder) and a loader. Only the loader needs to be customized. If your data structure and file formats are compatible with another user's loader, then you're good to go!   
+
+From a terminal your pipeline's environment, run:    
+`python scripts/cosmoshell.py ingest-all <subject_id>`   
+  
+In a python terminal or a jupyter notebook started in that environment:    
+      from pipeline import shell   
+      shell.ingest_all('<subject_id>')   
+(replace <subject_id> by your subject identification name.   
+
+If you need to write your loader, see [below](https://github.com/wanglab-neuro/orofacial_pipeline/wiki/How-to-load-data-into-the-pipeline#loader)    
 
 ### Ingestion scripts
 
