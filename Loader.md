@@ -133,6 +133,7 @@ loads processed ephys data
         + waveform   
         + ephys_files   
         
+   
 
 ### Loader
 
@@ -142,7 +143,7 @@ An example loader, _loader_template.py_ can be found in pipeline\ingest\loaders
 
 Here's a run through, section by section 
 
-1. the packages to import at the top:
+1. *the packages to import at the top:*
 ```
 import os
 import pathlib
@@ -159,7 +160,7 @@ from .jrclust import JRCLUST
 
 Here the spikes sorting curation is done with JRClust. The jrclust script is located in the loader directory. 
 
-2. the loader class initialization
+2. *the loader class initialization*
 ```
 class TemplateLoader:
 
@@ -173,7 +174,7 @@ class TemplateLoader:
         self.loader_name = self.__class__.__name__
 ```
 
-3. The session loading 
+3. *The session loading* 
 ```
     def load_sessions(self, subject_name):
         subj_dir = self.root_data_dir / subject_name
@@ -206,7 +207,7 @@ class TemplateLoader:
                    'rig': self.config['custom']['rig']}
 ```
 
-4. The behavior loading (trial structure, behavior conditions and outcomes, TTLs)
+4. *The behavior loading (trial structure, behavior conditions and outcomes, TTLs)*
 ```
     def load_behavior(self, session_dir, subject_name, session_basename):
         # return data entries for tables
@@ -240,7 +241,7 @@ class TemplateLoader:
                              'pulse_frequency': psp['stimFreq'],
                              'pulses_per_train': psp['trainLength'],
                              'waveform': psp.get('waveform', []),
-                             **psp.get('photostim_location', {})}  # TODO: get photostim_location from FO implant info
+                             **psp.get('photostim_location', {})} 
                 photostims.append(photostim)
 
         # ---- load files with TTLs and trial data ----
@@ -254,7 +255,7 @@ class TemplateLoader:
 
         # ---- get trial info ----
         # (can be found in session's json file, or read from trial.csv. First solution is the most straightforward)
-        power = photostims[0]['power']  # TODO: hardcoded using "power" from the 1st photostim protocol in the list, verify this
+        power = photostims[0]['power'] 
         trial_structure = sessinfo.get('trials')
         if trial_structure:
             # get trial structure then apply structure to TTLs
@@ -291,11 +292,9 @@ class TemplateLoader:
                  'project': project}]
 ```
 
-5. The tracking data loading (video based behavior tracking and analog behavior measurements)
+5. *The tracking data loading (video based behavior tracking and analog behavior measurements)*
 ```
     def load_tracking(self, session_dir, subject_name, session_datetime):
-        # TODO: decide where wheel position data from rotary encoder goes.
-        #  For now, this is considered tracking data, although it's not video based.
 
         # ---- identify the .mat file for tracking data ----
         tracking_dir = session_dir / 'WhiskerTracking'
@@ -328,7 +327,7 @@ class TemplateLoader:
                 whiskers[wid][var] = d
 
         # ---- Time sync ----
-        # TODO: any time synchronization here
+        # any time synchronization here
         # ---- return ----
         # Return a list of dictionary
         # each member dict represents tracking data for one tracking device
@@ -340,7 +339,7 @@ class TemplateLoader:
 
 ```
 
-6. The ephys data loading
+6. *The ephys data loading*
 ```
    def load_ephys(self, session_dir, subject_name, session_basename):
         spikesorting_dir = session_dir / 'SpikeSorting' / f'{session_basename}'
