@@ -15,23 +15,29 @@ These ingestion scripts do not care about file formats and how those are organiz
 * **session_ingest**   
 finds the recording sessions for a subject, within the root data directory and locates the session files  
     Input: 
-        ```+ subject_name: subject name (i.e. "subject_id" in lab.Subject)   ```
+        ```
+        + subject_name: subject name (i.e. "subject_id" in lab.Subject)   
+        ```
     Output: A list of dictionary, each represents one session to be ingested, with the following keys:   
-        ```+ subject_id: (str) subject id   
+        ```
+        + subject_id: (str) subject id   
         + session_date: (date) session's date    
         + session_time: (time) session's time    
         + session_basename: (str) the id to reference all session files    
         + username: experimenter's username associated with this session (i.e. "username" in lab.Person)   
         + rig: the rig the session performed on (i.e. "rig" in lab.Rig)   
         + (optional) sessions_notes: (str) any notes associated with the session. May be filed later, e.g., through a notebook.     
-        + session_files: list of associated files (relative path with respect to the root data directory)  ``` 
+        + session_files: list of associated files (relative path with respect to the root data directory)  
+        ``` 
 
 * **behavior_ingest**   
 loads data related to trial structure, TTLs and any data not originating from ephys or video tracking   
     Input:    
-        ```+ session_dir   
+        ```
+        + session_dir   
         + subject_name    
-        + session_basename   ```
+        + session_basename  
+        ```
     Output: any information going into **experiment.py** schemas, besides Session, such as    
 >         + Task   
 >         + Photostim     
@@ -41,7 +47,8 @@ loads data related to trial structure, TTLs and any data not originating from ep
 >         + PhotostimEvent   
 >         + Project   
    
-        ```-- e.g.:    
+        ```
+        -- e.g.:    
         + task   
         + photostims    
         + session_trials   
@@ -54,9 +61,11 @@ loads data related to trial structure, TTLs and any data not originating from ep
 * **tracking_ingest**   
 loads data output from video tracking   
     Input:   
-        ```+ session_dir   
+        ```
+        + session_dir   
         + subject_name    
-        + session_basename   ```
+        + session_basename   
+        ```
     Output: any information going into **tracking.py** schemas, such as   
 >         + PositionTracking   
 >         + ObjectTracking   
@@ -64,11 +73,16 @@ loads data output from video tracking
 >         + WhiskerTracking   
 
         *first, specify the tracking device*  
-        ```+ tracking_device   ```
+        ```
+        + tracking_device   
+        ```
         *then, the tracking data timestamps, to insert in the Tracking table*
-        ```+ tracking_timestamps   ```
+        ```
+        + tracking_timestamps  
+        ```
         *finally, for example, variables to return for WhiskerTracking*   
-        ```+ whisker_idx   
+        ```
+        + whisker_idx   
         + angle    
         + curvature   
         + face_x     
@@ -78,14 +92,16 @@ loads data output from video tracking
         + tip_x       
         + tip_y   
         + tracking_files   
-```
+        ```
 
 * **ephys_ingest**   
 loads processed ephys data   
     Input:   
-        ```+ session_dir   
+        ```
+        + session_dir   
         + subject_name    
-        + session_basename   ```
+        + session_basename   
+        ```
     Output: any information going into **ephys.py** schemas, such as   
 >         + ProbeInsertion   
 >         + lab.Probe   
@@ -96,7 +112,8 @@ loads processed ephys data
 >         + Unit and Unit.Waveform   
 >         + PhotoTaggedUnit (if applicable)   
    
-        ```-- e.g.:    
+        ```
+        -- e.g.:    
         + probe_comment   
         + adapter     
         + sampling_rate   
@@ -120,7 +137,7 @@ loads processed ephys data
         + unit_snr   
         + waveform   
         + ephys_files   
-```
+        ```
 
 
 #### Loader
