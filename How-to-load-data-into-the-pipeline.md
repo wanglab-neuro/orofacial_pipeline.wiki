@@ -235,15 +235,19 @@ class TemplateLoader:
         with open(session_info_file[0]) as f:
             sessinfo = json.load(f)
         task = sessinfo.get('task', self.default_task) # if task not specified, set default (e.g, head-fixed wheel running)
+        task_protocol = sessinfo.get('task_protocol', self.default_task_protocol) # same for task protocol
 
         # ---- get Photostim parameters (need to export notes first) ----
         photostim_params = sessinfo.get('photoStim')  #
         if photostim_params:
-            if not isinstance(photostim_params, list):
-                photostim_params_copy = photostim_params.copy()
-                photostim_params = [photostim_params_copy]
+            if photostim_params['protocolNum'] == -1:
+                photostim_params = None
 
-            photostims = []  
+        photostims = []
+        if photostim_params:
+            if not isinstance(photostim_params, list):
+                photostim_params = [photostim_params.copy()]
+
             for psp in photostim_params:
                 photostim = {'photo_stim': psp['protocolNum'],
                              'photostim_device': psp['stimDevice'],
@@ -260,60 +264,61 @@ class TemplateLoader:
         if not ephys_dir.exists():
             raise FileNotFoundError(f'{ephys_dir} not found!')
         ttl_file = os.path.join(ephys_dir, session_basename + '_TTLs.dat')
-        with open(ttl_file, 'rb') as fid:
-            ttl_ts = np.fromfile(fid, np.single)
-        # load .dat with numpy. Load into 2 columns: .reshape((-1, 2)); to transpose: .T
+        if os.path.exists(ttl_file):
+            with open(ttl_file, 'rb') as fid:
+                # load .dat with numpy. Load into 2 columns: .reshape((-1, 2)); to transpose: .T
+                ttl_ts = np.fromfile(fid, np.single)
 
         # ---- get trial info ----
         # (can be found in session's json file, or read from trial.csv. First solution is the most straightforward)
-        power = photostims[0]['power'] 
+        try:
+            photostim_mapper = {p['photo_stim']: p for p in photostims}
+        except:
+            photostim_mapper = None  #if no photostims present
         trial_structure = sessinfo.get('trials')
+        if not isinstance(trial_structure, list):
+            trial_structure = [trial_structure.copy()]
+
+        session_trials, behavior_trials, photostim_trials, photostim_events = [], [], [], []
+
         if trial_structure:
             # get trial structure then apply structure to TTLs
-            session_trials = []
-            photostim_trials = []
-            photostim_events = []
-            ttl_id = np.arange(len(ttl_ts))
-            photostim_power_array = np.tile(power, len(ttl_ts))
             for tr in trial_structure:
-                trials = {'trial': tr['trialNum'],
-                          'start_time': tr['start'],
-                          'stop_time': tr['stop']}
+                session_trials.append({'trial': tr['trialNum'], 'start_time': tr['start'], 'stop_time': tr['stop']})
+                behavior_trials.append({'trial': tr['trialNum'], 'task': task, 'task_protocol': task_protocol})
                 if tr['isphotostim']:
-                    photostim_trial = {'trial': tr['trialNum']}
-                    ttl_idx = (ttl_ts >= tr['start']) & (ttl_ts < tr['stop'])
-                    photostim_event = {'trial': photostim_trial,
-                                       'photostim_event_id': ttl_id[ttl_idx],
-                                       'photostim_event_time': ttl_ts[ttl_idx]-tr['start'],
-                                       'photostim_power': photostim_power_array[ttl_idx]}
-                    photostim_trials.append(photostim_trial)
-                    photostim_events.append(photostim_event)
-                session_trials.append(trials)
+                    photostim_trials.append({'trial': tr['trialNum']})
+                    # get photostim protocol
+                    stim_protocol = tr.get('photo_stim', photostims[0]['photo_stim'])  # by default, assign first protocol number
+                    # search through all photostim events
+                    trial_ts = ttl_ts[(ttl_ts >= tr['start']) & (ttl_ts < tr['stop'])]  # ttl timestamps for this trial
+                    photostim_event = [{'trial': tr['trialNum'],
+                                        'photo_stim': photostim_mapper[stim_protocol]['photo_stim'], # assign the photostim protocol those photostim events correspond to
+                                        'photostim_event_id': idx,
+                                        'photostim_event_time': ts - tr['start'],
+                                        'power': photostim_mapper[stim_protocol]['power']}
+                                       for idx, ts in enumerate(trial_ts)]
+                    photostim_events.extend(photostim_event)
 
-        if subject_name.find('vIRt'):
-            project = 'vIRt'
-        else:
-            project = []
-
-        return [{'task': task,
-                 'photostims': photostims,
+        return [{'photostims': photostims,
                  'session_trials': session_trials,
+                 'behavior_trials': behavior_trials,
                  'photostim_trials': photostim_trials,
-                 'photostim_events': photostim_events,
-                 'project': project}]
+                 'photostim_events': photostim_events}]
 ```
 
 5. *The tracking data loading (video based behavior tracking and analog behavior measurements)*
 ```
-    def load_tracking(self, session_dir, subject_name, session_datetime):
+    def load_tracking(self, session_dir, subject_name, session_basename):
 
         # ---- identify the .mat file for tracking data ----
         tracking_dir = session_dir / 'WhiskerTracking'
         if not tracking_dir.exists():
             raise FileNotFoundError(f'{tracking_dir} not found!')
-        datetime_str = datetime.strftime(session_datetime, '%Y%m%d%H%M%S')
-
-        tracking_fp = list(tracking_dir.glob(f'{subject_name}*{datetime_str}*.mat'))
+        # if the basename is defined by the session datetime, get files with something like this:
+        # datetime_str = datetime.strftime(session_datetime, '%Y%m%d-%H%M%S')
+        # tracking_fp = list(tracking_dir.glob(f'{subject_name}*{datetime_str}*.mat'))
+        tracking_fp = list(tracking_dir.glob(f'{session_basename}*.mat'))
 
         if len(tracking_fp) != 1:
             raise FileNotFoundError(f'Unable to find tracking .mat - Found: {tracking_fp}')
@@ -332,13 +337,13 @@ class TemplateLoader:
             matched_fid = trk_mat.fid[matched_wid]
             _, matched_frame_idx, _ = np.intersect1d(matched_fid, frames, return_indices=True)
 
-            for var in ('follicle_x', 'follicle_y', 'angle'):
+            for var in ('angle', 'curvature', 'follicle_x', 'follicle_y', 'face_x', 'face_y', 'tip_x', 'tip_y'):
                 d = np.full(len(frames), np.nan)
                 d[matched_frame_idx] = getattr(trk_mat, var)[matched_wid]
                 whiskers[wid][var] = d
 
         # ---- Time sync ----
-        # any time synchronization here
+        # TODO: any time synchronization here
         # ---- return ----
         # Return a list of dictionary
         # each member dict represents tracking data for one tracking device
@@ -347,7 +352,6 @@ class TemplateLoader:
                  'tracking_timestamps': frames / self.tracking_fps,
                  'tracking_files': [tracking_fp.relative_to(self.root_data_dir)],
                  'WhiskerTracking': [{'whisker_idx': wid, **wdata} for wid, wdata in whiskers.items()]}]
-
 ```
 
 6. *The ephys data loading*
