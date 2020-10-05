@@ -30,7 +30,7 @@ Insertion and retrieval of data in the pipeline makes use of keys.
 Defining a key lets you test your code for a particular entry. E.g.:   
 `key= {'subject_id': 'vIRt49', 'session': 4}`   
 In this example, `subject_id` and `session` are fields in the Session schema (defined in experiment.py).   
-To take a look at those fields and write other keys as needed, check the schema's code directly, and import the schema and call it:   
+To take a look at those fields and write other keys as needed, check the schema's code directly, or import the schema and call it:   
 
 		from pipeline import experiment
 		experiment.Session()
