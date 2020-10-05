@@ -38,7 +38,7 @@ To take a look at those fields and write other keys as needed, check the schema'
 		*subject_id    *session    session_date   session_time   session_basena username     rig           
 		+------------+ +---------+ +------------+ +------------+ +------------+ +----------+ +------------+
 		
-This key is then used as a filter to constraint retrieval/insertion calls. For example:   
+This key is then used as a filter to constrain retrieval/insertion calls. For example:   
 `session_dir = (session_ingest.InsertedSession & key).fetch1('sess_data_dir')`   
 `session_basename = (experiment.Session & key).fetch1('session_basename')`   
 
