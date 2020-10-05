@@ -32,14 +32,12 @@ Defining a key lets you test your code for a particular entry. E.g.:
 In this example, `subject_id` and `session` are fields in the Session schema (defined in experiment.py).   
 To take a look at those fields and write other keys as needed, check the schema's code directly, and import the schema and call it:   
 
-		```
 		from pipeline import experiment
 		experiment.Session()
 		Out[11]: 
 		*subject_id    *session    session_date   session_time   session_basena username     rig           
 		+------------+ +---------+ +------------+ +------------+ +------------+ +----------+ +------------+
-		```
-
+		
 This key is then used as a filter to constraint retrieval/insertion calls. For example:   
 `session_dir = (session_ingest.InsertedSession & key).fetch1('sess_data_dir')`   
 `session_basename = (experiment.Session & key).fetch1('session_basename')`   
