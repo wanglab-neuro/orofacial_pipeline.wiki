@@ -1,3 +1,5 @@
+### Configuration file
+
 The configuration file is `dj_local_conf.json` and is found at the root of the pipeline repository.
 
 The configuration parameters look like this: 
@@ -33,3 +35,12 @@ By default, the `database.prefix` is ***cosmo_***, which specify the prefix for 
 To setup a separate pipeline for development/testing (e.g. build ingestion), 
 users can change `database.prefix` to `username_` with the username used to access the database 
 (users have full admin permissions for schema with their username as prefix, think of this as your personal schema branch)
+
+### Using the pipeline kernel in jupyter notebooks 
+In order to run the pipeline code within the environment, the notebook needs to have access to the kernel. 
+To do so, run:   
+
+```
+pip install ipykernel   
+ipython kernel install --name=orofacial-pipeline
+```   
